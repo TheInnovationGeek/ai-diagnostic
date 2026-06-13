@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Opportunity Diagnostic | The Innovation Geeks</title>
+<meta name="description" content="Six questions. No jargon. Find out where AI creates the most leverage for your business.">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue-50: #E6F1FB;
+    --blue-100: #B5D4F4;
+    --blue-600: #185FA5;
+    --blue-800: #0C447C;
+    --blue-900: #042C53;
+    --gray-50: #F7F7F5;
+    --gray-100: #EDEDEA;
+    --gray-400: #888780;
+    --gray-700: #444441;
+    --gray-900: #1A1A18;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #F4F2EE;
+    color: var(--gray-900);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .page-wrap {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .page-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 0.75rem;
+  }
+
+  .page-title {
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--gray-900);
+    margin-bottom: 0.75rem;
+  }
+
+  .page-sub {
+    font-size: 15px;
+    color: var(--gray-400);
+    line-height: 1.6;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 0 0 0.5px rgba(0,0,0,0.06);
+  }
+
+  .progress-bar { height: 3px; background: var(--gray-100); border-radius: 2px; margin-bottom: 1.75rem; }
+  .progress-fill { height: 100%; background: var(--blue-600); border-radius: 2px; transition: width 0.4s ease; }
+  .progress-label { font-size: 12px; color: var(--gray-400); margin-top: 6px; margin-bottom: 1.75rem; }
+
+  .question-block { display: none; }
+  .question-block.active { display: block; }
+
+  .q-tension { font-size: 12px; color: var(--gray-400); margin-bottom: 0.35rem; font-style: italic; letter-spacing: 0.02em; }
+  .q-text { font-size: 18px; font-weight: 600; line-height: 1.4; margin-bottom: 1.5rem; color: var(--gray-900); }
+
+  .options-grid { display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.75rem; }
+
+  .opt-btn {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius-lg);
+    background: #fff;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.15s, background 0.15s;
+    font-family: inherit;
+    width: 100%;
+  }
+  .opt-btn:hover { border-color: #B5D4F4; background: var(--blue-50); }
+  .opt-btn.selected { border: 1.5px solid var(--blue-600); background: var(--blue-50); }
+
+  .opt-icon { font-size: 18px; color: var(--gray-400); margin-top: 2px; flex-shrink: 0; }
+  .opt-btn.selected .opt-icon { color: var(--blue-600); }
+  .opt-label { font-size: 14px; font-weight: 600; color: var(--gray-900); margin-bottom: 3px; }
+  .opt-desc { font-size: 13px; color: var(--gray-400); line-height: 1.5; word-wrap: break-word; overflow-wrap: break-word; }
+
+  .nav-row { display: flex; justify-content: space-between; align-items: center; }
+
+  .btn-next {
+    padding: 10px 24px;
+    border-radius: var(--radius-md);
+    background: var(--blue-600);
+    color: #fff;
+    border: none;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    transition: opacity 0.15s;
+  }
+  .btn-next:disabled { opacity: 0.3; cursor: not-allowed; }
+  .btn-next:not(:disabled):hover { opacity: 0.88; }
+
+  .btn-back {
+    padding: 10px 16px;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--gray-400);
+    border: 1px solid var(--gray-100);
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s;
+  }
+  .btn-back:hover { background: var(--gray-50); }
+
+  .results-block { display: none; }
+  .results-block.active { display: block; }
+
+  .result-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 0.4rem; }
+  .result-arena { font-size: 24px; font-weight: 600; margin-bottom: 0.6rem; color: var(--gray-900); }
+  .result-reframe { font-size: 15px; color: var(--gray-400); line-height: 1.65; margin-bottom: 1.5rem; }
+
+  .result-card {
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius-lg);
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 1rem;
+    background: #fff;
+  }
+  .result-card-label { font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 0.4rem; }
+  .result-card-content { font-size: 14px; line-height: 1.65; color: var(--gray-700); }
+
+  .result-card.highlight { border-color: var(--blue-600); background: var(--blue-50); }
+  .result-card.highlight .result-card-label { color: var(--blue-800); }
+  .result-card.highlight .result-card-content { color: var(--blue-900); }
+
+  .team-q-block {
+    background: var(--gray-50);
+    border-radius: var(--radius-lg);
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 1.25rem;
+    border-left: 3px solid var(--blue-600);
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+  .team-q-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--gray-400); margin-bottom: 0.4rem; }
+  .team-q-text { font-size: 15px; line-height: 1.65; font-style: italic; color: var(--gray-700); }
+
+  .landscape-title { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.07em; margin: 1.5rem 0 0.75rem; color: var(--gray-400); }
+  .landscape-grid { display: flex; flex-direction: column; gap: 9px; margin-bottom: 1.75rem; }
+  .landscape-row { display: flex; align-items: center; gap: 12px; }
+  .landscape-name { font-size: 13px; width: 220px; flex-shrink: 0; color: var(--gray-700); }
+  .landscape-bar-wrap { flex: 1; height: 5px; background: var(--gray-100); border-radius: 3px; }
+  .landscape-bar { height: 100%; border-radius: 3px; background: var(--blue-100); }
+  .landscape-bar.top { background: var(--blue-600); }
+  .landscape-star { font-size: 12px; color: var(--blue-600); width: 16px; text-align: right; }
+
+  .divider { height: 1px; background: var(--gray-100); margin: 1.5rem 0; }
+
+  .footer-actions { display: flex; align-items: center; gap: 12px; margin-top: 1.25rem; }
+  .btn-restart {
+    padding: 9px 18px;
+    border-radius: var(--radius-md);
+    background: transparent;
+    border: 1px solid var(--gray-100);
+    color: var(--gray-400);
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s;
+  }
+  .btn-restart:hover { background: var(--gray-50); }
+
+  .page-footer {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 12px;
+    color: var(--gray-400);
+  }
+  .page-footer a { color: var(--gray-400); text-decoration: none; border-bottom: 1px solid var(--gray-100); }
+  .page-footer a:hover { color: var(--blue-600); border-color: var(--blue-100); }
+
+  @media (max-width: 500px) {
+    .card { padding: 1.25rem; }
+    .page-title { font-size: 22px; }
+    .landscape-name { width: 160px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <div class="page-header" id="page-header">
+    <div class="page-eyebrow">AI Opportunity Diagnostic</div>
+    <h1 class="page-title">Where is AI actually worth your attention?</h1>
+    <p class="page-sub">Six questions. No jargon. You leave knowing where AI creates the most leverage for your business.</p>
+  </div>
+
+  <div class="card">
+    <div class="progress-bar" id="progress-wrap">
+      <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+    </div>
+    <div class="progress-label" id="progress-label">Question 1 of 6</div>
+
+    <div id="questions-container"></div>
+    <div class="results-block" id="results-block"></div>
+  </div>
+
+  <div class="page-footer" id="page-footer">
+    Built by <a href="https://theinnovationgeek.com" target="_blank">The Innovation Geeks</a> &nbsp;·&nbsp; Questions? <a href="mailto:info@theinnovationgeek.com">Get in touch</a>
+  </div>
+
+</div>
+
+<script>
+const questions = [
+  {
+    arena: "Revenue Growth",
+    tension: "The pipeline tension",
+    text: "When a qualified prospect goes cold or a renewal conversation stalls, what is the most honest reason?",
+    icon: "📈",
+    options: [
+      { label: "We respond too slowly", desc: "Competitors move faster. By the time we follow up, the moment has passed.", value: 3 },
+      { label: "Our proposals feel generic", desc: "We pitch the same approach to every buyer. Personalization is manual and inconsistent.", value: 2 },
+      { label: "Our team can't cover enough ground", desc: "Headcount limits how many relationships we can actually manage.", value: 4 },
+      { label: "We don't see the signals early enough", desc: "We're often surprised — by churn, interest, or opportunity — because we can't spot patterns fast enough.", value: 5 }
+    ]
+  },
+  {
+    arena: "Cost and Productivity",
+    tension: "The margin squeeze",
+    text: "Where is your team spending the most time on work that shouldn't require their expertise?",
+    icon: "⏱",
+    options: [
+      { label: "Drafting, formatting, and summarizing", desc: "Reports, decks, proposals, emails — skilled people doing low-leverage work.", value: 5 },
+      { label: "Answering the same internal questions", desc: "People interrupt each other to find things that should be easy to locate.", value: 3 },
+      { label: "Manual data entry and handoffs", desc: "Information moves between systems and people by hand, creating errors and delays.", value: 4 },
+      { label: "Review and approval loops", desc: "Work sits waiting. Too many steps, too many sign-offs, not enough automation.", value: 4 }
+    ]
+  },
+  {
+    arena: "Customer Experience and Service",
+    tension: "The consistency gap",
+    text: "If you asked ten clients to describe their experience with your firm, how consistent would the answers be?",
+    icon: "🤝",
+    options: [
+      { label: "Very inconsistent — it depends on who they work with", desc: "Quality and responsiveness vary by person, not by policy.", value: 5 },
+      { label: "Slow — thorough but not fast", desc: "Clients wait longer than they should for updates, answers, or deliverables.", value: 4 },
+      { label: "Good when clients know how to ask", desc: "Sophisticated clients get a lot from us. Others don't know what to expect.", value: 3 },
+      { label: "Mostly consistent, but we don't measure it", desc: "Things work, but we're not tracking or improving systematically.", value: 2 }
+    ]
+  },
+  {
+    arena: "Risk, Compliance, and Trust",
+    tension: "The exposure you haven't priced in",
+    text: "Which of these keeps you up at night more than it should?",
+    icon: "🛡",
+    options: [
+      { label: "Regulatory change we're not tracking closely enough", desc: "Rules shift. We're not always confident we've caught everything that affects us.", value: 5 },
+      { label: "Errors in high-stakes documents or outputs", desc: "Human review catches most things — but not all.", value: 4 },
+      { label: "Key-person dependency on critical knowledge", desc: "Too much lives in people's heads. If they leave, we have a problem.", value: 3 },
+      { label: "Fraud or anomalies we're not detecting early", desc: "We react to problems. We're not catching them before they're expensive.", value: 5 }
+    ]
+  },
+  {
+    arena: "Operational Reliability and Quality",
+    tension: "The scale ceiling",
+    text: "What breaks first when your business grows faster than expected?",
+    icon: "⚙️",
+    options: [
+      { label: "Quality — we can't maintain standards at volume", desc: "Growth means more variation. Our processes don't scale without degrading.", value: 5 },
+      { label: "Coordination — handoffs between teams fall apart", desc: "Work gets dropped or delayed at the seams between functions.", value: 4 },
+      { label: "Capacity — we don't have enough people", desc: "We're already stretched. A good quarter creates operational stress.", value: 3 },
+      { label: "Visibility — issues surface through complaints, not dashboards", desc: "We're flying blind until something breaks.", value: 4 }
+    ]
+  },
+  {
+    arena: "Decision Velocity and Strategic Agility",
+    tension: "The speed-of-leadership problem",
+    text: "When a significant decision needs to be made, what slows it down most?",
+    icon: "⚡",
+    options: [
+      { label: "We don't have the right data in the room", desc: "Decisions get deferred because we're waiting on information that should already exist.", value: 5 },
+      { label: "Analysis takes too long", desc: "By the time we've worked up the scenarios, the window has narrowed.", value: 4 },
+      { label: "Too many inputs, not enough synthesis", desc: "We have information. We don't have insight. Signal gets buried in noise.", value: 5 },
+      { label: "We default to consensus, not data", desc: "Decisions reflect what the room agrees on, not what the numbers say.", value: 3 }
+    ]
+  }
+];
+
+const arenaReframes = {
+  "Revenue Growth": {
+    reframe: "Your biggest AI opportunity is accelerating revenue motion — faster response, smarter personalization, and earlier signal on who's ready to buy or at risk of leaving.",
+    kpiNote: "Watch: pipeline velocity, win rate, and retention. AI won't replace your relationships. It will make sure fewer slip through the gaps.",
+    teamQ: "If we could respond to every warm prospect within 15 minutes, with a message tailored to their specific situation — what would that be worth to us this year?"
+  },
+  "Cost and Productivity": {
+    reframe: "Your biggest AI opportunity is buying back margin — not by cutting headcount, but by redirecting skilled people away from work that shouldn't require their expertise.",
+    kpiNote: "Watch: hours saved, cost-per-deliverable, and throughput per person. The goal isn't doing more of the same. It's doing higher-value work with the same team.",
+    teamQ: "If every person on our team got two hours back per day from AI handling routine work, what would we want them doing with that time instead?"
+  },
+  "Customer Experience and Service": {
+    reframe: "Your biggest AI opportunity is making great service the rule, not the exception — consistent, fast, and personalized regardless of who the client is working with.",
+    kpiNote: "Watch: CSAT, first contact resolution, and time-to-resolution. AI doesn't replace the human relationship. It removes the delays and inconsistencies that damage it.",
+    teamQ: "What would it mean for our business if every client had the same quality of experience as our best client does today?"
+  },
+  "Risk, Compliance, and Trust": {
+    reframe: "Your biggest AI opportunity is shifting from reactive to proactive risk management — catching problems before they surface as incidents, findings, or reputational damage.",
+    kpiNote: "Watch: compliance incidents, audit findings, and policy adherence. AI won't eliminate risk. It will help you see it earlier and respond faster.",
+    teamQ: "What's the cost — in time, money, or reputation — of the last compliance issue or quality error we could have caught earlier?"
+  },
+  "Operational Reliability and Quality": {
+    reframe: "Your biggest AI opportunity is building a business that can scale without degrading — consistent quality, clean handoffs, and early visibility into what's breaking before it costs you.",
+    kpiNote: "Watch: defect rate, SLA adherence, and incident rate. AI won't fix broken processes. But it will make good processes more consistent and problems more visible.",
+    teamQ: "If we doubled revenue in the next 18 months, which part of our operation would break first — and what would it cost us?"
+  },
+  "Decision Velocity and Strategic Agility": {
+    reframe: "Your biggest AI opportunity is compressing the gap between information and insight — so your leadership team makes better decisions, faster, with confidence.",
+    kpiNote: "Watch: time-to-decision, forecast accuracy, and planning cycle time. AI won't make decisions for you. It will make sure you're never waiting on data when it matters most.",
+    teamQ: "What decision are we deferring right now because we don't have the right analysis ready — and what is that delay costing us?"
+  }
+};
+
+let current = 0;
+let answers = [];
+let scores = {};
+questions.forEach(q => { scores[q.arena] = 0; });
+
+function renderQuestions() {
+  const c = document.getElementById('questions-container');
+  questions.forEach((q, qi) => {
+    const b = document.createElement('div');
+    b.className = 'question-block' + (qi === 0 ? ' active' : '');
+    b.id = 'q-' + qi;
+    b.innerHTML = `
+      <div class="q-tension">${q.tension}</div>
+      <div class="q-text">${q.text}</div>
+      <div class="options-grid" id="opts-${qi}">
+        ${q.options.map((o, oi) => `
+          <button class="opt-btn" onclick="selectOption(${qi},${oi})">
+            <span style="font-size:20px;flex-shrink:0;margin-top:1px">${q.icon}</span>
+            <span>
+              <div class="opt-label">${o.label}</div>
+              <div class="opt-desc">${o.desc}</div>
+            </span>
+          </button>`).join('')}
+      </div>
+      <div class="nav-row">
+        ${qi > 0 ? `<button class="btn-back" onclick="goBack()">← Back</button>` : '<span></span>'}
+        <button class="btn-next" id="next-${qi}" disabled onclick="goNext(${qi})">${qi < questions.length - 1 ? 'Next →' : 'See my results →'}</button>
+      </div>`;
+    c.appendChild(b);
+  });
+}
+
+function selectOption(qi, oi) {
+  document.querySelectorAll(`#opts-${qi} .opt-btn`).forEach(b => b.classList.remove('selected'));
+  document.querySelectorAll(`#opts-${qi} .opt-btn`)[oi].classList.add('selected');
+  answers[qi] = oi;
+  document.getElementById(`next-${qi}`).disabled = false;
+}
+
+function goNext(qi) {
+  const q = questions[qi];
+  scores[q.arena] += q.options[answers[qi]].value;
+  if (qi < questions.length - 1) {
+    document.getElementById('q-' + qi).classList.remove('active');
+    document.getElementById('q-' + (qi+1)).classList.add('active');
+    current = qi + 1;
+    updateProgress();
+  } else {
+    showResults();
+  }
+}
+
+function goBack() {
+  document.getElementById('q-' + current).classList.remove('active');
+  current--;
+  scores[questions[current].arena] -= questions[current].options[answers[current]].value;
+  document.getElementById('q-' + current).classList.add('active');
+  updateProgress();
+}
+
+function updateProgress() {
+  const pct = Math.round((current / questions.length) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = current < questions.length ? `Question ${current+1} of ${questions.length}` : 'Complete';
+}
+
+function showResults() {
+  document.getElementById('progress-wrap').style.display = 'none';
+  document.getElementById('progress-label').style.display = 'none';
+  document.getElementById('questions-container').style.display = 'none';
+  document.getElementById('page-header').style.display = 'none';
+
+  const sorted = Object.entries(scores).sort((a,b) => b[1]-a[1]);
+  const top = sorted[0][0];
+  const maxScore = sorted[0][1];
+  const r = arenaReframes[top];
+
+  document.getElementById('results-block').innerHTML = `
+    <div class="result-label">Your primary AI opportunity</div>
+    <div class="result-arena">${top}</div>
+    <div class="result-reframe">${r.reframe}</div>
+
+    <div class="result-card highlight">
+      <div class="result-card-label">What to measure</div>
+      <div class="result-card-content">${r.kpiNote}</div>
+    </div>
+
+    <div class="team-q-block">
+      <div class="team-q-label">Take this to your leadership team</div>
+      <div class="team-q-text">${r.teamQ}</div>
+    </div>
+
+    <div class="landscape-title">Your full opportunity landscape</div>
+    <div class="landscape-grid">
+      ${sorted.map(([arena, score], i) => `
+        <div class="landscape-row">
+          <div class="landscape-name">${arena}</div>
+          <div class="landscape-bar-wrap">
+            <div class="landscape-bar${i===0?' top':''}" style="width:${maxScore>0?Math.round((score/maxScore)*100):0}%"></div>
+          </div>
+          <div class="landscape-star">${i===0?'★':''}</div>
+        </div>`).join('')}
+    </div>
+
+    <div class="result-card">
+      <div class="result-card-label">One more thing</div>
+      <div class="result-card-content">This diagnostic surfaces where the pressure is highest — not where AI is easiest to deploy. A credible initiative still needs to be grounded in your specific workflows, your data, your stakeholders, and your risk tolerance. Use this as a starting point, not a roadmap.</div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="footer-actions">
+      <button class="btn-restart" onclick="restart()">↺ Start over</button>
+    </div>
+  `;
+  document.getElementById('results-block').classList.add('active');
+}
+
+function restart() {
+  current = 0; answers = [];
+  questions.forEach(q => { scores[q.arena] = 0; });
+  document.getElementById('page-header').style.display = '';
+  document.getElementById('progress-wrap').style.display = '';
+  document.getElementById('progress-label').style.display = '';
+  document.getElementById('questions-container').style.display = '';
+  document.getElementById('progress-fill').style.width = '0%';
+  document.getElementById('progress-label').textContent = 'Question 1 of 6';
+  document.getElementById('results-block').classList.remove('active');
+  document.getElementById('results-block').innerHTML = '';
+  questions.forEach((q,qi) => {
+    const b = document.getElementById('q-'+qi);
+    b.className = 'question-block' + (qi===0?' active':'');
+    b.querySelectorAll('.opt-btn').forEach(el => el.classList.remove('selected'));
+    b.querySelector('.btn-next').disabled = true;
+  });
+}
+
+renderQuestions();
+</script>
+</body>
+</html>
